@@ -1,0 +1,46 @@
+{
+    "model": "MK-UNet",
+    "dataset": "ISIC2018",
+    "image_height": 192,
+    "image_width": 256,
+    "in_channels": 3,
+    "num_classes": 1,
+    "channels": [
+        16,
+        32,
+        64,
+        96,
+        160
+    ],
+    "epochs": 20,
+    "batch_size": 8,
+    "learning_rate": 0.0005,
+    "weight_decay": 0.0001,
+    "optimizer": "AdamW",
+    "scheduler": "CosineAnnealingLR",
+    "loss": "StructureLoss",
+    "threshold": 0.5,
+    "amp": true,
+    "seed": 42,
+    "num_workers": 2,
+    "normalization_mean": [
+        0.485,
+        0.456,
+        0.406
+    ],
+    "normalization_std": [
+        0.229,
+        0.224,
+        0.225
+    ],
+    "augmentation": [
+        "horizontal_flip",
+        "vertical_flip"
+    ],
+    "data_root": "/content/drive/MyDrive/Lab/MK-UNet/Data/ISIC2018/processed",
+    "output_root": "/content/drive/MyDrive/Lab/MK-UNet/outputs",
+    "amp_init_scale": 1024.0,
+    "amp_dtype": "float16",
+    "amp_growth_interval": 2000,
+    "run_name": "MKUNet_ISIC2018_seed42_e20"
+}

@@ -1,0 +1,456 @@
+{
+  "checkpoint": "CP8-A",
+  "timestamp_utc": "2026-12-02T16:42:40.685424+00:00",
+  "verdicts": {
+    "CP8-A.1": "PASS: static audit complete with documented reproducibility limitations; not an end-to-end reproduction PASS",
+    "CP8-A.2": "PARTIAL: documentation written; submission evidence/demo and historical AI attribution incomplete",
+    "CP8-A.3": "FAIL: regression PASS and integrity PASS; official verifier rejects missing real app demo"
+  },
+  "scope": {
+    "notebook_executed": false,
+    "training_executed": false,
+    "test_dataset_evaluation_executed": false,
+    "benchmark_rerun": false,
+    "commit_push_upload": false,
+    "manual_browser_verification": "NOT PERFORMED; CP7-G.1 remains pending",
+    "image_distribution_rights": "Out of scope by explicit user instruction; not a CP8-A blocker; no verification claim"
+  },
+  "files_changed": [
+    "REPORT.md",
+    "AI_LOG.md",
+    "docs/cp8-a-verification.json"
+  ],
+  "official_requirements_read": [
+    "README.md",
+    "CHECKPOINTS.md",
+    "RULES.md",
+    "RUBRIC.md",
+    "SUBMISSION.md",
+    "REPORT.md (original template)",
+    "TEAM.md",
+    "verify.py",
+    "tests/test_verify.py"
+  ],
+  "notebook_audit": {
+    "path": "notebooks/MKUNet_ISIC2018.ipynb",
+    "nbformat": 4,
+    "cells_read": 64,
+    "cell_numbers": "zero-based; execution_count differs",
+    "all_python_cell_syntax_parsed_ignoring_colab_magics": true,
+    "embedded_figures_visually_inspected_cells": [
+      15,
+      43,
+      52,
+      54,
+      55,
+      56
+    ],
+    "dataset": {
+      "train": 1815,
+      "val": 389,
+      "test": 390,
+      "pairing_and_disjoint_id_checks": "PASS per stored outputs",
+      "patient_level_split_and_near_duplicates": "NOT VERIFIED",
+      "test_label_manual_review": "NO EVIDENCE",
+      "split_manifest_and_processed_download": "MISSING"
+    },
+    "preprocessing": "RGB; bilinear image / nearest mask resize to H192 W256; ToTensor; ImageNet normalize; GT >127; paired H/V flip p=0.5 each only on train",
+    "architecture": {
+      "parameters": 315566,
+      "channels": [
+        16,
+        32,
+        64,
+        96,
+        160
+      ],
+      "depths": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "kernels": [
+        1,
+        3,
+        5
+      ],
+      "expansion_factor": 2,
+      "gag_kernel": 3,
+      "output": "[p4], single logits map"
+    },
+    "train": "AdamW lr=0.0005 wd=0.0001; CosineAnnealingLR T_max=20; weighted BCE + weighted IoU StructureLoss; batch8 workers2; seed42; CUDA AMP FP16 forward and FP32 loss; GradScaler init_scale1024 growth_interval2000",
+    "epochs": 20,
+    "best_epoch": 19,
+    "best_validation_dice": 0.8859287840541653,
+    "successful_steps": 4540,
+    "skipped_steps": 0,
+    "selection": "validation Dice strictly greater than previous best; no test-dependent selection found in stored code",
+    "test_isolation": "Aggregate evaluation after best load and validation reproduction; later repeated selected-image forward for error plots; cannot audit history outside saved notebook or prove patient independence",
+    "threshold": {
+      "prediction_operator": ">=",
+      "value": 0.5,
+      "notebook_cells": [
+        23,
+        24,
+        48,
+        53
+      ],
+      "local_inference_agrees": true,
+      "val_threshold_sweep": "ABSENT",
+      "gt_operators": "GT >127 in dataset and >0.5 in visualizer are not prediction thresholds"
+    },
+    "aggregation": "mean of per-image metrics; val sums per-image metrics / samples; loss weighted by batch size; test dataframe mean; not global confusion aggregation",
+    "failures": [
+      {
+        "sample_index": "285",
+        "dice": "4.103405809585681e-11",
+        "precision": "0.0",
+        "recall": "0.0"
+      },
+      {
+        "sample_index": "382",
+        "dice": "0.11877648532390594",
+        "precision": "1.0",
+        "recall": "0.06313788890838623"
+      },
+      {
+        "sample_index": "202",
+        "dice": "0.205397829413414",
+        "precision": "0.11445312201976776",
+        "recall": "1.0"
+      }
+    ],
+    "failure_images": "Stored notebook cell54 (execution62), 5 worst; cell56 (execution64), all 8 Dice<0.5; no new image artifact created; visualization B1 but displayed score from B8 CSV",
+    "gpu_benchmark": "Tesla T4 B1 synthetic tensor, 50 warmup/300 iterations per mode, CUDA events and synchronization, model forward only; raw per-iteration GPU samples not exported",
+    "deployment": "state_dict only, CPU tensors, 1439399 bytes; stored strict load and one synthetic-output comparison with max_abs_diff0; compatible local strict load covered by regression",
+    "recovered_commit": "2fa8b230a057602539af7655203ad434bf56a5b6; not verified training commit",
+    "historical_errors": [
+      "cell4 clone cwd mismatch /content/MK-UNet then corrected in cell6",
+      "cell30 AssertionError due to Inf gradients at scale65536; reset/retest at1024 succeeded; fresh training reset at cell41"
+    ],
+    "limitations": [
+      "No raw dataset, full split manifest, original splitting/preprocessing code or accessible exact processed-data download",
+      "No original training commit or full environment lock; no deterministic algorithms enabled",
+      "Deployment state_dict lacks optimizer/RNG resume state; full best/last checkpoints absent",
+      "Notebook execution counts not strictly in cell order; historical errors prevent clean Run-all claim",
+      "CPU FP32 quality has not been re-evaluated on test; original test uses CUDA AMP FP16"
+    ]
+  },
+  "artifacts": {
+    "export_matches": {
+      "models/final.pt": {
+        "source_name": "mkunet_isic2018_weights.pth",
+        "sha256": "3a7bbebaec8a90edb1319e0a047467d69bdc1c93c367f5143a69005074ca0684",
+        "matches_local_original_export": true
+      },
+      "models/config.json": {
+        "source_name": "config.json",
+        "sha256": "0b7b9f55e599533bf32b731c069fc8d50db727e4fafa909803ab763573335579",
+        "matches_local_original_export": true
+      },
+      "docs/train-log.csv": {
+        "source_name": "training_log.csv",
+        "sha256": "309125dd6ac04d1bdf984a36170d1c0531b255757606836e6fafd26a71ceb1c9",
+        "matches_local_original_export": true
+      },
+      "docs/benchmark_results.json": {
+        "source_name": "benchmark_results.json",
+        "sha256": "7785a73b4f7fcbdd4f3e9e4fb6e249a22da922830ff186497d354ad945b3b164",
+        "matches_local_original_export": true
+      },
+      "docs/inference_benchmark.csv": {
+        "source_name": "inference_benchmark.csv",
+        "sha256": "06a0d688811afe74f46068e7d5e48c44f478c3c391e050784196b01a2800ce20",
+        "matches_local_original_export": true
+      },
+      "docs/test_dice_distribution.png": {
+        "source_name": "test_dice_distribution.png",
+        "sha256": "da272e1658e4739eb01f39d5aeffa5fef1c32c1bd882a801fbbaab8c5e48841f",
+        "matches_local_original_export": true
+      },
+      "docs/test_metrics.json": {
+        "source_name": "test_metrics.json",
+        "sha256": "f63c2485b9eaef31f7d3b6f954a483ca7aada4af596b238d4a1202f54cd2d683",
+        "matches_local_original_export": true
+      },
+      "docs/test_per_image.csv": {
+        "source_name": "test_per_image.csv",
+        "sha256": "7b753259e6b1a0baae952734baf7a663e7fda28610acd26c5df2bd7ffe106f74",
+        "matches_local_original_export": true
+      },
+      "docs/training_curves.png": {
+        "source_name": "training_curves.png",
+        "sha256": "109601a0c49d8058af454ad39d0be3b1402b1c1e0c0aacad376943d6c50a5339",
+        "matches_local_original_export": true
+      }
+    },
+    "per_image_count": 390,
+    "sample_indices_complete": true,
+    "metric_mean_differences_from_json": {
+      "dice": 0.0,
+      "iou": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "accuracy": 0.0,
+      "specificity": 0.0
+    },
+    "test_metrics": {
+      "model": "MK-UNet",
+      "dataset": "ISIC2018",
+      "split": "test",
+      "checkpoint_epoch": 19,
+      "checkpoint": "best.pth",
+      "threshold": 0.5,
+      "amp": true,
+      "tta": false,
+      "parameters": 315566,
+      "results": {
+        "dice": 0.8916051166180905,
+        "iou": 0.8230500659882546,
+        "precision": 0.9119156775566247,
+        "recall": 0.9036402919162543,
+        "accuracy": 0.9570659402089241,
+        "specificity": 0.9717859969689295,
+        "loss": 0.46928713291119306,
+        "samples": 390,
+        "evaluation_time_sec": 5.9087232210004,
+        "evaluation_throughput": 66.00410704869155
+      }
+    },
+    "cpu_mean_ms": 75.33274704037467,
+    "gpu_fp32_mean_ms": 19.77553271929423,
+    "gpu_amp_fp16_mean_ms": 30.999701439539592,
+    "cpu_csv_samples": 50,
+    "cpu_csv_and_json_latency_list_equal": true,
+    "gpu_csv_json_all_summary_fields_match": true,
+    "epoch_timer_sum_sec": 687.810418052999,
+    "notebook_full_training_session_minutes": 14.93,
+    "timer_difference": "epoch timer excludes checkpoint/log saving and summary overhead"
+  },
+  "rubric_checklist": [
+    {
+      "item": "Idea 10",
+      "status": "PARTIAL",
+      "evidence": "REPORT1 user/scenario and metric; no recorded pre-training acceptance threshold"
+    },
+    {
+      "item": "Data 20",
+      "status": "INCOMPLETE EVIDENCE",
+      "evidence": "REPORT2 data card and public attribution; missing personal selection/annotation evidence, test label review, patient/source independence and split manifest"
+    },
+    {
+      "item": "Model/train 15",
+      "status": "SUPPORTED",
+      "evidence": "Notebook train outputs + 20-row log/config/weights; best19"
+    },
+    {
+      "item": "Honest evaluation 25",
+      "status": "SUPPORTED WITH LIMITATIONS",
+      "evidence": "390 per-image results, aggregate matching, curves, three real failures and notebook image references; patient independence/history not independently proven"
+    },
+    {
+      "item": "App 20",
+      "status": "INCOMPLETE",
+      "evidence": "Source and regression evidence; real demo missing; manual browser check pending"
+    },
+    {
+      "item": "Report/reproducibility 10",
+      "status": "PARTIAL",
+      "evidence": "Eight official template headings, project instructions and AI log; missing exact data access, original train commit/lock and clean-install verification"
+    },
+    {
+      "item": "Bonus 10",
+      "status": "NOT CLAIMED",
+      "evidence": "FP32/AMP runtime comparison only; no controlled quality ablation"
+    }
+  ],
+  "checks": {
+    "pytest": {
+      "status": "PASS",
+      "command": "python -m pytest -q (activated repository .venv)",
+      "exit_code": 0,
+      "passed": 50,
+      "subtests_passed": 2,
+      "warnings": 2,
+      "warning_types": [
+        "timm.models.layers deprecated import FutureWarning",
+        "timm.models.helpers deprecated import FutureWarning"
+      ],
+      "duration_seconds": 116.55,
+      "matches_user_baseline": true
+    },
+    "official_verifier": {
+      "command": "python verify.py (activated repository .venv)",
+      "exit_code": 1,
+      "stdout": "FAIL  không thấy demo: dùng docs/demo.<đuôi file>, docs/demo/ hoặc khai báo Demo: ở mục App\n\nCHƯA ĐẠT KIỂM TRA ĐỊNH DẠNG · 1 lỗi, 0 file demo, 0 link\n"
+    },
+    "diff_check": {
+      "command": "git diff --check",
+      "exit_code": 0
+    },
+    "documentation": "Eight exact template headings retained, each >10 words; code blocks and local commands checked against source; no fake Demo declaration",
+    "secrets": {
+      "scope": "All Git submission candidates, text/code/notebook metadata and saved outputs; heuristic patterns for private keys, GitHub/OpenAI/AWS tokens, credential assignments; no sensitive environment values read",
+      "matches": [],
+      "sensitive_submission_filenames": [],
+      "limitation": "Pattern scan and visual review are not an exhaustive security guarantee; embedded image-rights verification excluded"
+    },
+    "privacy": "Notebook includes Drive directory paths; CPU benchmark includes local username/executable path and hardware details, and reports include author identity. No obvious credential found; no public-image rights assertion.",
+    "gitignore": {
+      "verified_ignored": [
+        ".venv/",
+        "__pycache__/",
+        ".env",
+        "runs/",
+        ".ipynb_checkpoints/"
+      ],
+      "tracked_or_unignored_sensitive_files": []
+    },
+    "file_size": {
+      "limit_bytes": 50000000,
+      "oversized_files": [],
+      "largest_existing_file": "notebooks/MKUNet_ISIC2018.ipynb",
+      "largest_existing_bytes": 5896111
+    },
+    "ai_log": "No official mandatory filename/template found. Current Codex actions documented; historical ChatGPT role and exact human execution details awaiting confirmation.",
+    "links": "All local Markdown file targets exist; external upstream/ISIC source pages read. Public repo visibility, anonymous access, and Colab runtime availability not verified.",
+    "local_markdown_missing_links": []
+  },
+  "integrity": {
+    "method": "SHA-256 for all baseline Git submission candidates except authorized documentation targets, captured before writes; includes tracked and untracked protected files",
+    "protected_file_count": 52,
+    "sha256_before": {
+      ".streamlit/config.toml": "6faae8bdc60aaed7377c5fdf645e901e374513ce5e3cb83039a321e6140ff584",
+      "THIRD_PARTY_NOTICES.md": "177410a8e0b5821d3022c41c5161882189b7c46b42a93d8cfa6ee5ebae5b0aa2",
+      "docs/benchmark_results.json": "7785a73b4f7fcbdd4f3e9e4fb6e249a22da922830ff186497d354ad945b3b164",
+      "docs/cp7-b3-verification.json": "d8bf8f5bf72f1b39a66bf93b461a8c280a1c8ce8623ce05ec763f2b5ded5c975",
+      "docs/cp7-de-verification.json": "57d223fea0b482f15b512ef02a86a3621e9dff47a7da1f724c5e94068df560c4",
+      "docs/cp7-g-verification.json": "956ec67bc63a8dc5c8b07f86a7cc8cd851b1c3c268dd8ab60e92991bf6257046",
+      "docs/cpu_benchmark.json": "1a7e2dd8ad90fd2c4f1946cd18cad25393e1aa1a9cbc0cbdf1929693549dbe92",
+      "docs/cpu_inference_benchmark.csv": "8cfac2958e212fb4398ce41ed1fe831ef643e009b6e2da5f8ba0c8207ad452d8",
+      "docs/inference_benchmark.csv": "06a0d688811afe74f46068e7d5e48c44f478c3c391e050784196b01a2800ce20",
+      "docs/test-metrics.txt": "357ac5cf2faed202d2a94bd04b544e67a7d100fc7d86064f288970ab7cc6a29f",
+      "docs/test_dice_distribution.png": "da272e1658e4739eb01f39d5aeffa5fef1c32c1bd882a801fbbaab8c5e48841f",
+      "docs/test_metrics.json": "f63c2485b9eaef31f7d3b6f954a483ca7aada4af596b238d4a1202f54cd2d683",
+      "docs/test_per_image.csv": "7b753259e6b1a0baae952734baf7a663e7fda28610acd26c5df2bd7ffe106f74",
+      "docs/train-log.csv": "309125dd6ac04d1bdf984a36170d1c0531b255757606836e6fafd26a71ceb1c9",
+      "docs/training_curves.png": "109601a0c49d8058af454ad39d0be3b1402b1c1e0c0aacad376943d6c50a5339",
+      "licenses/MK-UNet-LICENSE": "74ffa6aeaa0d8e8fae70ac4b4b570b84b0ea830df6590e246546b421895dd9da",
+      "models/config.json": "0b7b9f55e599533bf32b731c069fc8d50db727e4fafa909803ab763573335579",
+      "models/final.pt": "3a7bbebaec8a90edb1319e0a047467d69bdc1c93c367f5143a69005074ca0684",
+      "notebooks/MKUNet_ISIC2018.ipynb": "7b84db9dc5ac8f684cc2f5fa7e6443e28aed1858cba9764a527cc0d4943b10b0",
+      "requirements.txt": "a667789898e4937eb44cbe80016c3b995badf7f8a18baf15d79f3f198e58452c",
+      "src/app.py": "06283eb773e3926f0a18ff5e74e775a78945873c2027169a6189a946de24c53d",
+      "src/benchmark.py": "89a1b1176f6d4fbf0558dc42e14ad31479b0cfef99acc9e8cb7849be9628f902",
+      "src/inference.py": "515230e1ccb7a5c968f074c10e627348a563de65f97db7a720832b4404c00654",
+      "src/measurements.py": "1598185797dcef6b7836ca7ad879d9850c74f11a9e08bcafdbaa24f873ad895f",
+      "src/mkunet_network.py": "b9ba5ade1b116aef3a40ca35d756dcc15de9336c743a2022f90475bd4dec7031",
+      "tests/test_app.py": "3aba1652036b6ed83d3712cf5b334d8cfcc1cb5f4ce88058752dec4b27638c21",
+      "tests/test_inference.py": "d0e1613be4813dc486c6552d886522a1bc349f1a7779f9b0bb9ee467fa526cc6",
+      "tests/test_measurements.py": "c0997c0b5821184b27316e24656664b239a93169fec2e32ec286acdef94c531a",
+      ".gitignore": "b5886b6f11d6447a88e6286d4f7d9c37e18bdbbe5062925edd9a5d72ea0b646e",
+      "CHECKPOINTS.md": "633900e485552a205ce2d4bbe5a8a57db1996a56fb8114e85dad7c7e0da01326",
+      "README.md": "d216985ae33bbe41d0938e2dad4052c4ef3a39ea5bd92963c8ba17f85f51bb73",
+      "RUBRIC.md": "432be4375e39939dc992f8b5fb01235c101e48e19eea9b624c2f45978466f4b0",
+      "RULES.md": "c074a5a1c682c9d87a4055c9dd8b1389f7eba0f7360e54f8bd169e5c2d40089b",
+      "SUBMISSION.md": "9026f15d621ae1fcef426132dfbbf5d39bd012edc1a1f16dd93778d3fc507180",
+      "assets/guide-cover.jpg": "661a41ca6fee90ad11c5a3c2ed0b323599ce27aae6e82708c17bdc1bcf2978b2",
+      "assets/guide-logic.jpg": "157d86d470e964e78a12ef28f6bfcc8a4e4fa16e692123e9666b0f037d85a92a",
+      "assets/guide-measure.jpg": "422de7d7b21c5c7c823eb946325622a0866b5bc96b718a6b7527bfdef31bc6c9",
+      "assets/journey.svg": "333d2b77d68a9f4450958c4535714a4dc12971fab18fa0d3958b36e01e7e2ce7",
+      "assets/rubric.svg": "db16e664d4b73148ba40c14bfaa50e28e5b24b05864ab32a5a4d146f6b80be57",
+      "assets/split.svg": "46f197a2e3d51875e6355227659f80c3661f8eaaf56a30033c033576059b6bb6",
+      "docs/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "guide/_src/00-head.html": "dc3b894cc439012fbc68e3585e58d31d6f076f8407ece0915215802fb6c21182",
+      "guide/_src/10-start.html": "8d847a4ee3d75f2a949682a754cd64c063fb04f080f776c048c183548d24e079",
+      "guide/_src/20-data.html": "9da619cdfd8b0415d1fa6f82f748584a494b66212cca87ec937650d72a17fe35",
+      "guide/_src/30-train.html": "2b4c73cb581e934c82937f679c1658a1a5005dd2bc4e94b942fe2278ff402dae",
+      "guide/_src/40-app.html": "2b9c65647fd9b96cca75085178512d481d14fb2132c7c09e4e8b4d5401b978e9",
+      "guide/_src/50-submit.html": "ce2c62e3a1f6e30ece0a2886d6f6e6d5a70b454842284bf806c5654dc37c7b50",
+      "guide/_src/90-script.html": "f6454afa0a8920785671570f55eea79f4fcf265133485fcab2d94a3570083a13",
+      "guide/_src/build.py": "96a222dec1136a4b3fac2202893cad3e18301beed1a43091d17f591e17426699",
+      "guide/index.html": "f6ff8c028ef832816f778e8802d414eefbc002a76215a79163ac48d74525acaa",
+      "tests/test_verify.py": "82478365da2e3058ba0d01b0b8286dd7709353f2316b84cae185cd4a05656240",
+      "verify.py": "b3384d5d33697173f21c50af791affe0a2e958b19c090229c3d451a9ef3de399"
+    },
+    "sha256_after": {
+      ".streamlit/config.toml": "6faae8bdc60aaed7377c5fdf645e901e374513ce5e3cb83039a321e6140ff584",
+      "THIRD_PARTY_NOTICES.md": "177410a8e0b5821d3022c41c5161882189b7c46b42a93d8cfa6ee5ebae5b0aa2",
+      "docs/benchmark_results.json": "7785a73b4f7fcbdd4f3e9e4fb6e249a22da922830ff186497d354ad945b3b164",
+      "docs/cp7-b3-verification.json": "d8bf8f5bf72f1b39a66bf93b461a8c280a1c8ce8623ce05ec763f2b5ded5c975",
+      "docs/cp7-de-verification.json": "57d223fea0b482f15b512ef02a86a3621e9dff47a7da1f724c5e94068df560c4",
+      "docs/cp7-g-verification.json": "956ec67bc63a8dc5c8b07f86a7cc8cd851b1c3c268dd8ab60e92991bf6257046",
+      "docs/cpu_benchmark.json": "1a7e2dd8ad90fd2c4f1946cd18cad25393e1aa1a9cbc0cbdf1929693549dbe92",
+      "docs/cpu_inference_benchmark.csv": "8cfac2958e212fb4398ce41ed1fe831ef643e009b6e2da5f8ba0c8207ad452d8",
+      "docs/inference_benchmark.csv": "06a0d688811afe74f46068e7d5e48c44f478c3c391e050784196b01a2800ce20",
+      "docs/test-metrics.txt": "357ac5cf2faed202d2a94bd04b544e67a7d100fc7d86064f288970ab7cc6a29f",
+      "docs/test_dice_distribution.png": "da272e1658e4739eb01f39d5aeffa5fef1c32c1bd882a801fbbaab8c5e48841f",
+      "docs/test_metrics.json": "f63c2485b9eaef31f7d3b6f954a483ca7aada4af596b238d4a1202f54cd2d683",
+      "docs/test_per_image.csv": "7b753259e6b1a0baae952734baf7a663e7fda28610acd26c5df2bd7ffe106f74",
+      "docs/train-log.csv": "309125dd6ac04d1bdf984a36170d1c0531b255757606836e6fafd26a71ceb1c9",
+      "docs/training_curves.png": "109601a0c49d8058af454ad39d0be3b1402b1c1e0c0aacad376943d6c50a5339",
+      "licenses/MK-UNet-LICENSE": "74ffa6aeaa0d8e8fae70ac4b4b570b84b0ea830df6590e246546b421895dd9da",
+      "models/config.json": "0b7b9f55e599533bf32b731c069fc8d50db727e4fafa909803ab763573335579",
+      "models/final.pt": "3a7bbebaec8a90edb1319e0a047467d69bdc1c93c367f5143a69005074ca0684",
+      "notebooks/MKUNet_ISIC2018.ipynb": "7b84db9dc5ac8f684cc2f5fa7e6443e28aed1858cba9764a527cc0d4943b10b0",
+      "requirements.txt": "a667789898e4937eb44cbe80016c3b995badf7f8a18baf15d79f3f198e58452c",
+      "src/app.py": "06283eb773e3926f0a18ff5e74e775a78945873c2027169a6189a946de24c53d",
+      "src/benchmark.py": "89a1b1176f6d4fbf0558dc42e14ad31479b0cfef99acc9e8cb7849be9628f902",
+      "src/inference.py": "515230e1ccb7a5c968f074c10e627348a563de65f97db7a720832b4404c00654",
+      "src/measurements.py": "1598185797dcef6b7836ca7ad879d9850c74f11a9e08bcafdbaa24f873ad895f",
+      "src/mkunet_network.py": "b9ba5ade1b116aef3a40ca35d756dcc15de9336c743a2022f90475bd4dec7031",
+      "tests/test_app.py": "3aba1652036b6ed83d3712cf5b334d8cfcc1cb5f4ce88058752dec4b27638c21",
+      "tests/test_inference.py": "d0e1613be4813dc486c6552d886522a1bc349f1a7779f9b0bb9ee467fa526cc6",
+      "tests/test_measurements.py": "c0997c0b5821184b27316e24656664b239a93169fec2e32ec286acdef94c531a",
+      ".gitignore": "b5886b6f11d6447a88e6286d4f7d9c37e18bdbbe5062925edd9a5d72ea0b646e",
+      "CHECKPOINTS.md": "633900e485552a205ce2d4bbe5a8a57db1996a56fb8114e85dad7c7e0da01326",
+      "README.md": "d216985ae33bbe41d0938e2dad4052c4ef3a39ea5bd92963c8ba17f85f51bb73",
+      "RUBRIC.md": "432be4375e39939dc992f8b5fb01235c101e48e19eea9b624c2f45978466f4b0",
+      "RULES.md": "c074a5a1c682c9d87a4055c9dd8b1389f7eba0f7360e54f8bd169e5c2d40089b",
+      "SUBMISSION.md": "9026f15d621ae1fcef426132dfbbf5d39bd012edc1a1f16dd93778d3fc507180",
+      "assets/guide-cover.jpg": "661a41ca6fee90ad11c5a3c2ed0b323599ce27aae6e82708c17bdc1bcf2978b2",
+      "assets/guide-logic.jpg": "157d86d470e964e78a12ef28f6bfcc8a4e4fa16e692123e9666b0f037d85a92a",
+      "assets/guide-measure.jpg": "422de7d7b21c5c7c823eb946325622a0866b5bc96b718a6b7527bfdef31bc6c9",
+      "assets/journey.svg": "333d2b77d68a9f4450958c4535714a4dc12971fab18fa0d3958b36e01e7e2ce7",
+      "assets/rubric.svg": "db16e664d4b73148ba40c14bfaa50e28e5b24b05864ab32a5a4d146f6b80be57",
+      "assets/split.svg": "46f197a2e3d51875e6355227659f80c3661f8eaaf56a30033c033576059b6bb6",
+      "docs/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "guide/_src/00-head.html": "dc3b894cc439012fbc68e3585e58d31d6f076f8407ece0915215802fb6c21182",
+      "guide/_src/10-start.html": "8d847a4ee3d75f2a949682a754cd64c063fb04f080f776c048c183548d24e079",
+      "guide/_src/20-data.html": "9da619cdfd8b0415d1fa6f82f748584a494b66212cca87ec937650d72a17fe35",
+      "guide/_src/30-train.html": "2b4c73cb581e934c82937f679c1658a1a5005dd2bc4e94b942fe2278ff402dae",
+      "guide/_src/40-app.html": "2b9c65647fd9b96cca75085178512d481d14fb2132c7c09e4e8b4d5401b978e9",
+      "guide/_src/50-submit.html": "ce2c62e3a1f6e30ece0a2886d6f6e6d5a70b454842284bf806c5654dc37c7b50",
+      "guide/_src/90-script.html": "f6454afa0a8920785671570f55eea79f4fcf265133485fcab2d94a3570083a13",
+      "guide/_src/build.py": "96a222dec1136a4b3fac2202893cad3e18301beed1a43091d17f591e17426699",
+      "guide/index.html": "f6ff8c028ef832816f778e8802d414eefbc002a76215a79163ac48d74525acaa",
+      "tests/test_verify.py": "82478365da2e3058ba0d01b0b8286dd7709353f2316b84cae185cd4a05656240",
+      "verify.py": "b3384d5d33697173f21c50af791affe0a2e958b19c090229c3d451a9ef3de399"
+    },
+    "changed_protected_files": [],
+    "all_protected_unchanged": true,
+    "TEAM_md_unchanged_against_git": true
+  },
+  "blockers": [
+    "Real app screenshot/video or verified demo URL absent; official verifier FAIL",
+    "Evidence of required personal dataset contribution and per-test-image label review absent",
+    "Exact processed-data access/split metadata missing; training cannot be independently reproduced from repo alone",
+    "Historical ChatGPT/human contribution specifics not confirmed"
+  ],
+  "discrepancies": [
+    "src/inference.py docstring, src/app.py caption and CP7 reports say notebook/operator unverified; CP8 now verifies >=0.5, source intentionally unchanged",
+    "THIRD_PARTY_NOTICES has historical public-distribution blocker wording and excludes separate case PNGs, but original notebook includes embedded images; rights verification excluded from CP8 per user",
+    "Full training session14.93min and epoch-time sum11.46min have different timing scopes",
+    "Test evaluation throughput66.0041 images/sec B8 is not B1 forward latency or browser pipeline throughput"
+  ],
+  "next_user_actions": [
+    "Confirm human/ChatGPT roles in AI log",
+    "Provide genuine dataset selection/annotation/review and split/source evidence without inventing history",
+    "Supply exact processed-data retrieval instructions/manifest for reproduction",
+    "Run app manually, verify upload/opacity/download and save genuine demo; update REPORT5 Demo declaration",
+    "Run verifier again after demo, then review all untracked submission files, stage/commit/push personally, check public repo/demo anonymously and submit URL plus record commit per SUBMISSION.md"
+  ],
+  "git_status_sb": "## main...origin/main\n M REPORT.md\n?? .streamlit/\n?? AI_LOG.md\n?? THIRD_PARTY_NOTICES.md\n?? docs/benchmark_results.json\n?? docs/cp7-b3-verification.json\n?? docs/cp7-de-verification.json\n?? docs/cp7-g-verification.json\n?? docs/cp8-a-verification.json\n?? docs/cpu_benchmark.json\n?? docs/cpu_inference_benchmark.csv\n?? docs/inference_benchmark.csv\n?? docs/test-metrics.txt\n?? docs/test_dice_distribution.png\n?? docs/test_metrics.json\n?? docs/test_per_image.csv\n?? docs/train-log.csv\n?? docs/training_curves.png\n?? licenses/\n?? models/\n?? notebooks/\n?? requirements.txt\n?? src/\n?? tests/test_app.py\n?? tests/test_inference.py\n?? tests/test_measurements.py\n"
+}

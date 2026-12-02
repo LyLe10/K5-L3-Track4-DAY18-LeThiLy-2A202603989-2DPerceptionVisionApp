@@ -1,0 +1,23 @@
+{
+    "model": "MK-UNet",
+    "dataset": "ISIC2018",
+    "split": "test",
+    "checkpoint_epoch": 19,
+    "checkpoint": "best.pth",
+    "threshold": 0.5,
+    "amp": true,
+    "tta": false,
+    "parameters": 315566,
+    "results": {
+        "dice": 0.8916051166180905,
+        "iou": 0.8230500659882546,
+        "precision": 0.9119156775566247,
+        "recall": 0.9036402919162543,
+        "accuracy": 0.9570659402089241,
+        "specificity": 0.9717859969689295,
+        "loss": 0.46928713291119306,
+        "samples": 390,
+        "evaluation_time_sec": 5.9087232210004,
+        "evaluation_throughput": 66.00410704869155
+    }
+}

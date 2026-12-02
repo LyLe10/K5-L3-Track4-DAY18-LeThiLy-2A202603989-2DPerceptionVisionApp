@@ -1,0 +1,387 @@
+{
+  "checkpoint": "CP8-B",
+  "date_local": "2026-12-03",
+  "verdict": "PASS for documentation/demo readiness and official format verification; rubric/reproducibility limitations remain",
+  "scope": "No training, dataset evaluation, benchmark rerun, source/UI/threshold/test changes, staging, commit, push or upload. No image-rights research or distribution-rights assertion.",
+  "demo": {
+    "manual_browser_operator": "User; confirmed in request. Codex inspected four saved screenshots, did not operate live browser.",
+    "image": "IMD004.png",
+    "upload_analyze": "user-confirmed; screenshot supports successful output",
+    "opacity": [
+      0.4,
+      0.8
+    ],
+    "measurements_unchanged": "supported by screenshots 02/03/04 and user confirmation",
+    "distribution_range_percent": [
+      0,
+      100
+    ],
+    "download": "user confirmed; actual exported file inspected",
+    "images": {
+      "docs/demo/01_home.png": {
+        "format": "PNG",
+        "mode": "RGBA",
+        "dimensions": [
+          1918,
+          1021
+        ]
+      },
+      "docs/demo/02_segmentation.png": {
+        "format": "PNG",
+        "mode": "RGBA",
+        "dimensions": [
+          1201,
+          1013
+        ]
+      },
+      "docs/demo/03_measurements_distribution.png": {
+        "format": "PNG",
+        "mode": "RGBA",
+        "dimensions": [
+          1203,
+          1016
+        ]
+      },
+      "docs/demo/04_opacity.png": {
+        "format": "PNG",
+        "mode": "RGBA",
+        "dimensions": [
+          1206,
+          1018
+        ]
+      },
+      "docs/demo/05_predicted_mask.png": {
+        "format": "PNG",
+        "mode": "L",
+        "dimensions": [
+          768,
+          576
+        ],
+        "pixel_counts": {
+          "0": 308295,
+          "255": 134073
+        },
+        "total_pixels": 442368,
+        "foreground_ratio": 30.308024088541668,
+        "background_ratio": 69.69197591145834,
+        "bbox_xyxy_exclusive": [
+          120,
+          108,
+          549,
+          531
+        ],
+        "bbox_dimensions": [
+          429,
+          423
+        ]
+      }
+    },
+    "png_matches_ui": true,
+    "model_only_latency_ms": 1013.67,
+    "server_pipeline_latency_ms": 1683.203,
+    "latency_limitation": "Higher than prior CPU model-only benchmark mean75.333ms; cause unverified. Pipeline scope differs; browser end-to-end unmeasured.",
+    "quality_limitation": "No demo ground truth; no segmentation accuracy claim or all-screen responsive claim."
+  },
+  "documentation": {
+    "primary": "REPORT.md",
+    "official_headings_unchanged": true,
+    "headings": [
+      "## 1. Ý tưởng",
+      "## 2. Dữ liệu (data card)",
+      "## 3. Model và train",
+      "## 4. Đo trung thực",
+      "## 5. App",
+      "## 6. Thử nghiệm thêm (tuỳ chọn)",
+      "## 7. Hạn chế và bước tiếp",
+      "## 8. Cách chạy lại"
+    ],
+    "local_link_targets_checked": [
+      "AI_LOG.md",
+      "docs/cp8-a-verification.json",
+      "docs/cp8-b-verification.json",
+      "notebooks/MKUNet_ISIC2018.ipynb",
+      "docs/train-log.csv",
+      "models/config.json",
+      "models/final.pt",
+      "docs/training_curves.png",
+      "THIRD_PARTY_NOTICES.md",
+      "licenses/MK-UNet-LICENSE",
+      "docs/test_metrics.json",
+      "docs/test-metrics.txt",
+      "docs/test_per_image.csv",
+      "docs/test_dice_distribution.png",
+      "notebooks/MKUNet_ISIC2018.ipynb",
+      "docs/cpu_benchmark.json",
+      "docs/cpu_inference_benchmark.csv",
+      "docs/benchmark_results.json",
+      "docs/inference_benchmark.csv",
+      "docs/demo/01_home.png",
+      "docs/demo/02_segmentation.png",
+      "docs/demo/03_measurements_distribution.png",
+      "docs/demo/04_opacity.png",
+      "docs/demo/05_predicted_mask.png",
+      "docs/cp8-b-verification.json"
+    ],
+    "missing_local_links": [],
+    "excluded_companion_document_references": [],
+    "cp8a_report_cleanup": "Removed excluded companion-document name from historical authorized-files list and saved git-status string only; experiment results and integrity records unchanged.",
+    "ai_log": "Human browser actions and current Codex verification recorded; historic ChatGPT/human training details remain unconfirmed."
+  },
+  "checks": {
+    "official_verifier": {
+      "command": "python verify.py",
+      "exit_code": 0,
+      "stdout": "\nĐẠT KIỂM TRA ĐỊNH DẠNG · 0 lỗi, 5 file demo, 0 link\nChạy lại app, mở log và kiểm quyền mở các link trước khi nộp.\n"
+    },
+    "diff_check": {
+      "command": "git diff --check",
+      "exit_code": 0
+    },
+    "notebook": {
+      "format": 4,
+      "cells": 64,
+      "json_and_required_structure_valid": true,
+      "plain_python_cells_ast_valid": 57,
+      "colab_magic_shell_cells_not_ast_parsed": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        8,
+        22
+      ],
+      "full_nbformat_schema_validation": false,
+      "executed": false
+    },
+    "regression": {
+      "rerun": false,
+      "source": "docs/cp8-a-verification.json",
+      "passed": 50,
+      "subtests_passed": 2,
+      "existing_timm_warnings": 2
+    },
+    "secrets": {
+      "scan": "Heuristic text/code/notebook JSON and filenames over Git submission candidates; binary/image content not scanned for credentials; not an exhaustive guarantee.",
+      "matches": [],
+      "sensitive_filenames": []
+    },
+    "file_size": {
+      "limit_bytes": 50000000,
+      "oversized": [],
+      "largest_file": "notebooks/MKUNet_ISIC2018.ipynb",
+      "largest_bytes": 5896111
+    },
+    "gitignore": {
+      "unchanged": true,
+      "checked_ignored": [
+        ".venv/probe",
+        "__pycache__/probe",
+        ".pytest_cache/probe",
+        ".env",
+        "runs/probe"
+      ],
+      "note": "No full dataset or ZIP in Git candidates; explicit staging allowlist excludes temporary files and local companion document."
+    },
+    "required_artifacts": "Source, model/config, notebook, train log, test JSON/text/per-image CSV, benchmarks, AI log, attribution and BSD license exist; protected hashes unchanged."
+  },
+  "integrity": {
+    "baseline_method": "SHA256 of all 62 tracked/untracked nonignored candidate files before edits; protected excludes only three authorized documentation files.",
+    "protected_count": 59,
+    "sha256_before": {
+      ".streamlit/config.toml": "6faae8bdc60aaed7377c5fdf645e901e374513ce5e3cb83039a321e6140ff584",
+      "[excluded local companion document]": "a743a2b3a5c948776ab373259d1bfcde8cf5559683b60332e784a1fb30fa0832",
+      "THIRD_PARTY_NOTICES.md": "177410a8e0b5821d3022c41c5161882189b7c46b42a93d8cfa6ee5ebae5b0aa2",
+      "docs/benchmark_results.json": "7785a73b4f7fcbdd4f3e9e4fb6e249a22da922830ff186497d354ad945b3b164",
+      "docs/cp7-b3-verification.json": "d8bf8f5bf72f1b39a66bf93b461a8c280a1c8ce8623ce05ec763f2b5ded5c975",
+      "docs/cp7-de-verification.json": "57d223fea0b482f15b512ef02a86a3621e9dff47a7da1f724c5e94068df560c4",
+      "docs/cp7-g-verification.json": "956ec67bc63a8dc5c8b07f86a7cc8cd851b1c3c268dd8ab60e92991bf6257046",
+      "docs/cpu_benchmark.json": "1a7e2dd8ad90fd2c4f1946cd18cad25393e1aa1a9cbc0cbdf1929693549dbe92",
+      "docs/cpu_inference_benchmark.csv": "8cfac2958e212fb4398ce41ed1fe831ef643e009b6e2da5f8ba0c8207ad452d8",
+      "docs/demo/01_home.png": "3f1059154ce9c257f51d15385d05dfdcbcd7d71ce964773ace32a4af53bed707",
+      "docs/demo/02_segmentation.png": "b2ad854bc9d53d09b7a3fb5bdfe3f9cb1da1a0d89c0f0648d18b9bd7fcf57a6e",
+      "docs/demo/03_measurements_distribution.png": "975b1f55ada5743685495546b2c1704562f4453867401eb89dc4f0822d2528be",
+      "docs/demo/04_opacity.png": "84839edda0a4bbb7840f6a4b8be4cff2f342533240a3b948a7821080bd406316",
+      "docs/demo/05_predicted_mask.png": "212560887499e39bd6c4663c73e16db013ce7f4589ed54543ba9e3606717bc01",
+      "docs/inference_benchmark.csv": "06a0d688811afe74f46068e7d5e48c44f478c3c391e050784196b01a2800ce20",
+      "docs/test-metrics.txt": "357ac5cf2faed202d2a94bd04b544e67a7d100fc7d86064f288970ab7cc6a29f",
+      "docs/test_dice_distribution.png": "da272e1658e4739eb01f39d5aeffa5fef1c32c1bd882a801fbbaab8c5e48841f",
+      "docs/test_metrics.json": "f63c2485b9eaef31f7d3b6f954a483ca7aada4af596b238d4a1202f54cd2d683",
+      "docs/test_per_image.csv": "7b753259e6b1a0baae952734baf7a663e7fda28610acd26c5df2bd7ffe106f74",
+      "docs/train-log.csv": "309125dd6ac04d1bdf984a36170d1c0531b255757606836e6fafd26a71ceb1c9",
+      "docs/training_curves.png": "109601a0c49d8058af454ad39d0be3b1402b1c1e0c0aacad376943d6c50a5339",
+      "licenses/MK-UNet-LICENSE": "74ffa6aeaa0d8e8fae70ac4b4b570b84b0ea830df6590e246546b421895dd9da",
+      "models/config.json": "0b7b9f55e599533bf32b731c069fc8d50db727e4fafa909803ab763573335579",
+      "models/final.pt": "3a7bbebaec8a90edb1319e0a047467d69bdc1c93c367f5143a69005074ca0684",
+      "notebooks/MKUNet_ISIC2018.ipynb": "7b84db9dc5ac8f684cc2f5fa7e6443e28aed1858cba9764a527cc0d4943b10b0",
+      "requirements.txt": "a667789898e4937eb44cbe80016c3b995badf7f8a18baf15d79f3f198e58452c",
+      "src/app.py": "06283eb773e3926f0a18ff5e74e775a78945873c2027169a6189a946de24c53d",
+      "src/benchmark.py": "89a1b1176f6d4fbf0558dc42e14ad31479b0cfef99acc9e8cb7849be9628f902",
+      "src/inference.py": "515230e1ccb7a5c968f074c10e627348a563de65f97db7a720832b4404c00654",
+      "src/measurements.py": "1598185797dcef6b7836ca7ad879d9850c74f11a9e08bcafdbaa24f873ad895f",
+      "src/mkunet_network.py": "b9ba5ade1b116aef3a40ca35d756dcc15de9336c743a2022f90475bd4dec7031",
+      "tests/test_app.py": "3aba1652036b6ed83d3712cf5b334d8cfcc1cb5f4ce88058752dec4b27638c21",
+      "tests/test_inference.py": "d0e1613be4813dc486c6552d886522a1bc349f1a7779f9b0bb9ee467fa526cc6",
+      "tests/test_measurements.py": "c0997c0b5821184b27316e24656664b239a93169fec2e32ec286acdef94c531a",
+      ".gitignore": "b5886b6f11d6447a88e6286d4f7d9c37e18bdbbe5062925edd9a5d72ea0b646e",
+      "CHECKPOINTS.md": "633900e485552a205ce2d4bbe5a8a57db1996a56fb8114e85dad7c7e0da01326",
+      "README.md": "d216985ae33bbe41d0938e2dad4052c4ef3a39ea5bd92963c8ba17f85f51bb73",
+      "RUBRIC.md": "432be4375e39939dc992f8b5fb01235c101e48e19eea9b624c2f45978466f4b0",
+      "RULES.md": "c074a5a1c682c9d87a4055c9dd8b1389f7eba0f7360e54f8bd169e5c2d40089b",
+      "SUBMISSION.md": "9026f15d621ae1fcef426132dfbbf5d39bd012edc1a1f16dd93778d3fc507180",
+      "TEAM.md": "f6d8dc0dbebd00385d5dfa3aed0eb902280455a7fe4eafbf35a3a37aba9315cf",
+      "assets/guide-cover.jpg": "661a41ca6fee90ad11c5a3c2ed0b323599ce27aae6e82708c17bdc1bcf2978b2",
+      "assets/guide-logic.jpg": "157d86d470e964e78a12ef28f6bfcc8a4e4fa16e692123e9666b0f037d85a92a",
+      "assets/guide-measure.jpg": "422de7d7b21c5c7c823eb946325622a0866b5bc96b718a6b7527bfdef31bc6c9",
+      "assets/journey.svg": "333d2b77d68a9f4450958c4535714a4dc12971fab18fa0d3958b36e01e7e2ce7",
+      "assets/rubric.svg": "db16e664d4b73148ba40c14bfaa50e28e5b24b05864ab32a5a4d146f6b80be57",
+      "assets/split.svg": "46f197a2e3d51875e6355227659f80c3661f8eaaf56a30033c033576059b6bb6",
+      "docs/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "guide/_src/00-head.html": "dc3b894cc439012fbc68e3585e58d31d6f076f8407ece0915215802fb6c21182",
+      "guide/_src/10-start.html": "8d847a4ee3d75f2a949682a754cd64c063fb04f080f776c048c183548d24e079",
+      "guide/_src/20-data.html": "9da619cdfd8b0415d1fa6f82f748584a494b66212cca87ec937650d72a17fe35",
+      "guide/_src/30-train.html": "2b4c73cb581e934c82937f679c1658a1a5005dd2bc4e94b942fe2278ff402dae",
+      "guide/_src/40-app.html": "2b9c65647fd9b96cca75085178512d481d14fb2132c7c09e4e8b4d5401b978e9",
+      "guide/_src/50-submit.html": "ce2c62e3a1f6e30ece0a2886d6f6e6d5a70b454842284bf806c5654dc37c7b50",
+      "guide/_src/90-script.html": "f6454afa0a8920785671570f55eea79f4fcf265133485fcab2d94a3570083a13",
+      "guide/_src/build.py": "96a222dec1136a4b3fac2202893cad3e18301beed1a43091d17f591e17426699",
+      "guide/index.html": "f6ff8c028ef832816f778e8802d414eefbc002a76215a79163ac48d74525acaa",
+      "tests/test_verify.py": "82478365da2e3058ba0d01b0b8286dd7709353f2316b84cae185cd4a05656240",
+      "verify.py": "b3384d5d33697173f21c50af791affe0a2e958b19c090229c3d451a9ef3de399"
+    },
+    "sha256_after": {
+      ".streamlit/config.toml": "6faae8bdc60aaed7377c5fdf645e901e374513ce5e3cb83039a321e6140ff584",
+      "[excluded local companion document]": "a743a2b3a5c948776ab373259d1bfcde8cf5559683b60332e784a1fb30fa0832",
+      "THIRD_PARTY_NOTICES.md": "177410a8e0b5821d3022c41c5161882189b7c46b42a93d8cfa6ee5ebae5b0aa2",
+      "docs/benchmark_results.json": "7785a73b4f7fcbdd4f3e9e4fb6e249a22da922830ff186497d354ad945b3b164",
+      "docs/cp7-b3-verification.json": "d8bf8f5bf72f1b39a66bf93b461a8c280a1c8ce8623ce05ec763f2b5ded5c975",
+      "docs/cp7-de-verification.json": "57d223fea0b482f15b512ef02a86a3621e9dff47a7da1f724c5e94068df560c4",
+      "docs/cp7-g-verification.json": "956ec67bc63a8dc5c8b07f86a7cc8cd851b1c3c268dd8ab60e92991bf6257046",
+      "docs/cpu_benchmark.json": "1a7e2dd8ad90fd2c4f1946cd18cad25393e1aa1a9cbc0cbdf1929693549dbe92",
+      "docs/cpu_inference_benchmark.csv": "8cfac2958e212fb4398ce41ed1fe831ef643e009b6e2da5f8ba0c8207ad452d8",
+      "docs/demo/01_home.png": "3f1059154ce9c257f51d15385d05dfdcbcd7d71ce964773ace32a4af53bed707",
+      "docs/demo/02_segmentation.png": "b2ad854bc9d53d09b7a3fb5bdfe3f9cb1da1a0d89c0f0648d18b9bd7fcf57a6e",
+      "docs/demo/03_measurements_distribution.png": "975b1f55ada5743685495546b2c1704562f4453867401eb89dc4f0822d2528be",
+      "docs/demo/04_opacity.png": "84839edda0a4bbb7840f6a4b8be4cff2f342533240a3b948a7821080bd406316",
+      "docs/demo/05_predicted_mask.png": "212560887499e39bd6c4663c73e16db013ce7f4589ed54543ba9e3606717bc01",
+      "docs/inference_benchmark.csv": "06a0d688811afe74f46068e7d5e48c44f478c3c391e050784196b01a2800ce20",
+      "docs/test-metrics.txt": "357ac5cf2faed202d2a94bd04b544e67a7d100fc7d86064f288970ab7cc6a29f",
+      "docs/test_dice_distribution.png": "da272e1658e4739eb01f39d5aeffa5fef1c32c1bd882a801fbbaab8c5e48841f",
+      "docs/test_metrics.json": "f63c2485b9eaef31f7d3b6f954a483ca7aada4af596b238d4a1202f54cd2d683",
+      "docs/test_per_image.csv": "7b753259e6b1a0baae952734baf7a663e7fda28610acd26c5df2bd7ffe106f74",
+      "docs/train-log.csv": "309125dd6ac04d1bdf984a36170d1c0531b255757606836e6fafd26a71ceb1c9",
+      "docs/training_curves.png": "109601a0c49d8058af454ad39d0be3b1402b1c1e0c0aacad376943d6c50a5339",
+      "licenses/MK-UNet-LICENSE": "74ffa6aeaa0d8e8fae70ac4b4b570b84b0ea830df6590e246546b421895dd9da",
+      "models/config.json": "0b7b9f55e599533bf32b731c069fc8d50db727e4fafa909803ab763573335579",
+      "models/final.pt": "3a7bbebaec8a90edb1319e0a047467d69bdc1c93c367f5143a69005074ca0684",
+      "notebooks/MKUNet_ISIC2018.ipynb": "7b84db9dc5ac8f684cc2f5fa7e6443e28aed1858cba9764a527cc0d4943b10b0",
+      "requirements.txt": "a667789898e4937eb44cbe80016c3b995badf7f8a18baf15d79f3f198e58452c",
+      "src/app.py": "06283eb773e3926f0a18ff5e74e775a78945873c2027169a6189a946de24c53d",
+      "src/benchmark.py": "89a1b1176f6d4fbf0558dc42e14ad31479b0cfef99acc9e8cb7849be9628f902",
+      "src/inference.py": "515230e1ccb7a5c968f074c10e627348a563de65f97db7a720832b4404c00654",
+      "src/measurements.py": "1598185797dcef6b7836ca7ad879d9850c74f11a9e08bcafdbaa24f873ad895f",
+      "src/mkunet_network.py": "b9ba5ade1b116aef3a40ca35d756dcc15de9336c743a2022f90475bd4dec7031",
+      "tests/test_app.py": "3aba1652036b6ed83d3712cf5b334d8cfcc1cb5f4ce88058752dec4b27638c21",
+      "tests/test_inference.py": "d0e1613be4813dc486c6552d886522a1bc349f1a7779f9b0bb9ee467fa526cc6",
+      "tests/test_measurements.py": "c0997c0b5821184b27316e24656664b239a93169fec2e32ec286acdef94c531a",
+      ".gitignore": "b5886b6f11d6447a88e6286d4f7d9c37e18bdbbe5062925edd9a5d72ea0b646e",
+      "CHECKPOINTS.md": "633900e485552a205ce2d4bbe5a8a57db1996a56fb8114e85dad7c7e0da01326",
+      "README.md": "d216985ae33bbe41d0938e2dad4052c4ef3a39ea5bd92963c8ba17f85f51bb73",
+      "RUBRIC.md": "432be4375e39939dc992f8b5fb01235c101e48e19eea9b624c2f45978466f4b0",
+      "RULES.md": "c074a5a1c682c9d87a4055c9dd8b1389f7eba0f7360e54f8bd169e5c2d40089b",
+      "SUBMISSION.md": "9026f15d621ae1fcef426132dfbbf5d39bd012edc1a1f16dd93778d3fc507180",
+      "TEAM.md": "f6d8dc0dbebd00385d5dfa3aed0eb902280455a7fe4eafbf35a3a37aba9315cf",
+      "assets/guide-cover.jpg": "661a41ca6fee90ad11c5a3c2ed0b323599ce27aae6e82708c17bdc1bcf2978b2",
+      "assets/guide-logic.jpg": "157d86d470e964e78a12ef28f6bfcc8a4e4fa16e692123e9666b0f037d85a92a",
+      "assets/guide-measure.jpg": "422de7d7b21c5c7c823eb946325622a0866b5bc96b718a6b7527bfdef31bc6c9",
+      "assets/journey.svg": "333d2b77d68a9f4450958c4535714a4dc12971fab18fa0d3958b36e01e7e2ce7",
+      "assets/rubric.svg": "db16e664d4b73148ba40c14bfaa50e28e5b24b05864ab32a5a4d146f6b80be57",
+      "assets/split.svg": "46f197a2e3d51875e6355227659f80c3661f8eaaf56a30033c033576059b6bb6",
+      "docs/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "guide/_src/00-head.html": "dc3b894cc439012fbc68e3585e58d31d6f076f8407ece0915215802fb6c21182",
+      "guide/_src/10-start.html": "8d847a4ee3d75f2a949682a754cd64c063fb04f080f776c048c183548d24e079",
+      "guide/_src/20-data.html": "9da619cdfd8b0415d1fa6f82f748584a494b66212cca87ec937650d72a17fe35",
+      "guide/_src/30-train.html": "2b4c73cb581e934c82937f679c1658a1a5005dd2bc4e94b942fe2278ff402dae",
+      "guide/_src/40-app.html": "2b9c65647fd9b96cca75085178512d481d14fb2132c7c09e4e8b4d5401b978e9",
+      "guide/_src/50-submit.html": "ce2c62e3a1f6e30ece0a2886d6f6e6d5a70b454842284bf806c5654dc37c7b50",
+      "guide/_src/90-script.html": "f6454afa0a8920785671570f55eea79f4fcf265133485fcab2d94a3570083a13",
+      "guide/_src/build.py": "96a222dec1136a4b3fac2202893cad3e18301beed1a43091d17f591e17426699",
+      "guide/index.html": "f6ff8c028ef832816f778e8802d414eefbc002a76215a79163ac48d74525acaa",
+      "tests/test_verify.py": "82478365da2e3058ba0d01b0b8286dd7709353f2316b84cae185cd4a05656240",
+      "verify.py": "b3384d5d33697173f21c50af791affe0a2e958b19c090229c3d451a9ef3de399"
+    },
+    "changed_protected_files": [],
+    "cp8a_52_protected_hashes_still_match": true,
+    "source_weights_config_notebook_logs_metrics_benchmarks_tests_verifier_unchanged": true
+  },
+  "files_edited": [
+    "REPORT.md",
+    "AI_LOG.md",
+    "docs/cp8-a-verification.json"
+  ],
+  "files_created": [
+    "docs/cp8-b-verification.json"
+  ],
+  "demo_files": "Already supplied by user; retained byte-for-byte.",
+  "recommended_staging_files": [
+    "REPORT.md",
+    "AI_LOG.md",
+    "THIRD_PARTY_NOTICES.md",
+    "licenses/MK-UNet-LICENSE",
+    ".streamlit/config.toml",
+    "requirements.txt",
+    "src/app.py",
+    "src/benchmark.py",
+    "src/inference.py",
+    "src/measurements.py",
+    "src/mkunet_network.py",
+    "models/config.json",
+    "models/final.pt",
+    "notebooks/MKUNet_ISIC2018.ipynb",
+    "docs/.gitkeep",
+    "docs/benchmark_results.json",
+    "docs/cp7-b3-verification.json",
+    "docs/cp7-de-verification.json",
+    "docs/cp7-g-verification.json",
+    "docs/cp8-a-verification.json",
+    "docs/cp8-b-verification.json",
+    "docs/cpu_benchmark.json",
+    "docs/cpu_inference_benchmark.csv",
+    "docs/demo/01_home.png",
+    "docs/demo/02_segmentation.png",
+    "docs/demo/03_measurements_distribution.png",
+    "docs/demo/04_opacity.png",
+    "docs/demo/05_predicted_mask.png",
+    "docs/inference_benchmark.csv",
+    "docs/test-metrics.txt",
+    "docs/test_dice_distribution.png",
+    "docs/test_metrics.json",
+    "docs/test_per_image.csv",
+    "docs/train-log.csv",
+    "docs/training_curves.png",
+    "tests/test_app.py",
+    "tests/test_inference.py",
+    "tests/test_measurements.py"
+  ],
+  "exclude_categories": [
+    "Local companion project document",
+    "full dataset",
+    ".venv/",
+    "__pycache__/",
+    ".pytest_cache/",
+    "unnecessary ZIP",
+    "temporary files",
+    "secrets/credentials",
+    "files >50MB"
+  ],
+  "git_status_sb": "## main...origin/main\n M REPORT.md\n?? .streamlit/\n?? AI_LOG.md\n?? THIRD_PARTY_NOTICES.md\n?? docs/benchmark_results.json\n?? docs/cp7-b3-verification.json\n?? docs/cp7-de-verification.json\n?? docs/cp7-g-verification.json\n?? docs/cp8-a-verification.json\n?? docs/cp8-b-verification.json\n?? docs/cpu_benchmark.json\n?? docs/cpu_inference_benchmark.csv\n?? docs/demo/\n?? docs/inference_benchmark.csv\n?? docs/test-metrics.txt\n?? docs/test_dice_distribution.png\n?? docs/test_metrics.json\n?? docs/test_per_image.csv\n?? docs/train-log.csv\n?? docs/training_curves.png\n?? licenses/\n?? models/\n?? notebooks/\n?? requirements.txt\n?? src/\n?? tests/test_app.py\n?? tests/test_inference.py\n?? tests/test_measurements.py\n",
+  "index_unchanged_and_empty": true,
+  "remaining_limitations": [
+    "Personal data-selection/annotation and complete label-review evidence absent",
+    "Exact processed-data access/split manifest and patient/source independence unconfirmed",
+    "Historical ChatGPT/human contribution specifics incomplete",
+    "Clean install and independent exact training reproduction unverified; original notebook has historical errors",
+    "Public/anonymous repository access and LMS submission must be checked by user; no commit/push performed",
+    "No demo ground truth; latency discrepancy cause unknown"
+  ]
+}

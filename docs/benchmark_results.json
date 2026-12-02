@@ -1,0 +1,54 @@
+{
+    "model": "MK-UNet",
+    "dataset": "ISIC2018",
+    "checkpoint_epoch": 19,
+    "gpu": "Tesla T4",
+    "pytorch_version": "2.14.1+cu130",
+    "input_shape": [
+        1,
+        3,
+        192,
+        256
+    ],
+    "complexity": {
+        "parameters": 315566,
+        "parameters_m": 0.315566,
+        "macs": 245659984.0,
+        "gmacs": 0.245659984,
+        "estimated_flops": 491319968.0,
+        "estimated_gflops": 0.491319968
+    },
+    "fp32": {
+        "precision": "FP32",
+        "batch_size": 1,
+        "warmup": 50,
+        "iterations": 300,
+        "mean_latency_ms": 19.77553271929423,
+        "median_latency_ms": 15.651200294494629,
+        "std_latency_ms": 12.76363053667693,
+        "p95_latency_ms": 45.83733139038087,
+        "fps": 50.56753788606353,
+        "baseline_allocated_mb": 21.6220703125,
+        "peak_allocated_mb": 36.2470703125,
+        "incremental_peak_mb": 14.625
+    },
+    "amp_fp16": {
+        "precision": "AMP_FP16",
+        "batch_size": 1,
+        "warmup": 50,
+        "iterations": 300,
+        "mean_latency_ms": 30.999701439539592,
+        "median_latency_ms": 22.085792541503906,
+        "std_latency_ms": 19.747536955363525,
+        "p95_latency_ms": 78.07427558898927,
+        "fps": 32.25837519597905,
+        "baseline_allocated_mb": 21.6220703125,
+        "peak_allocated_mb": 29.72119140625,
+        "incremental_peak_mb": 8.09912109375
+    },
+    "fp16_speedup": 0.6379265541593531,
+    "training_checkpoint_mb": 3.948052406311035,
+    "deployment_weights_mb": 1.3727178573608398,
+    "deployment_size_reduction_pct": 65.23050567498737,
+    "deployment_max_output_difference": 0.0
+}
